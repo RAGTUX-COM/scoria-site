@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+# build.mjs, lib/ and shared/ are the ragtux.com builder byte for byte (README.md);
+# leaving their endings alone is what keeps a diff against that repository readable.
+build.mjs -text
+lib/** -text
+shared/** -text

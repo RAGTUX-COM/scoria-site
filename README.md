@@ -1,9 +1,7 @@
 # scoria.cc
 
-The informational site and the manual, built to static files. It moved here
-from `ragtux.com/sites/scoria` on 2026-10-20, when scoria.cc replaced
-`scoria.ragtux.com`. Nothing redirects from the old name: it was never
-announced anywhere, and its DNS record is already gone.
+The informational site and the manual for
+[Scoria](https://github.com/RAGTUX-COM/Scoria), built to static files.
 
 ```
 npm install     # one dependency: marked
@@ -11,6 +9,15 @@ npm run build   # -> dist/scoria
 npm run serve   # build, then serve it on http://localhost:4321/
 npm run watch   # the same, rebuilding on every change
 ```
+
+`just build`, `just serve` and `just watch` do the same.
+
+This repository was the `site/` folder of Scoria's until 2026-12-13, and its
+history up to then is that folder's; before 2026-10-20 the pages were
+`ragtux.com/sites/scoria`, served at `scoria.ragtux.com`. Paths below such as
+`crates/scoria/...` and `docs/...` are Scoria's repository. `just media`,
+`just marks` and `just releases` copy from a checkout of it, `../scoria` unless
+`SCORIA_REPO` names another, and `just sync` runs all three.
 
 The build exits 1 if any internal link or in-page anchor does not resolve, so
 a cross-reference into the manual cannot rot unnoticed.
@@ -30,7 +37,7 @@ deliberate exceptions:
 The alternative — flattening `sites/scoria/` to the repository root and
 editing `build.mjs` to match — would have bought a shorter path at the cost of
 a permanent diff against the upstream builder. Hence the slightly redundant
-`site/sites/scoria/`.
+`sites/scoria/`.
 
 ## Layout
 
@@ -42,8 +49,9 @@ lib/template.mjs       the page shell: top bar, sidebar, on-this-page, pager, fo
 shared/                copied into /assets — site.css, site.js, Fira fonts
 sites/scoria/site.json host, nav, sidebar order, footer, the CTA button
 sites/scoria/content/  the pages; .md is rendered, .html is passed through
+sites/scoria/content/releases.html  a copy of Scoria's docs/releases.html, by `just releases`
 sites/scoria/assets/   logo.svg, logo-small.svg, favicon.svg, scoria.css, platform.js and Inter, over shared/
-sites/scoria/assets/img/app/  the README's recordings, copied by `just site-media`
+sites/scoria/assets/img/app/  Scoria's README's recordings, copied by `just media`
 dist/scoria/           the output to deploy (gitignored)
 ```
 
@@ -81,7 +89,7 @@ of the file:
 ## The type
 
 `assets/fonts/inter-{400,500,600}.woff2` and `inter-400-italic.woff2` are
-subset from the TTFs the app bundles, `crates/scoria/assets/fonts` in this
+subset from the TTFs the app bundles, `crates/scoria/assets/fonts` in Scoria's
 repository, to Latin plus the punctuation, arrows and marks the content uses —
 about 26 KB a face. 700 maps to 600 on purpose: Inter's SemiBold is already the
 weight the headings want. Inter is under the SIL Open Font License, and
@@ -96,18 +104,18 @@ U="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,\
 U+2074,U+20AC,U+2122,U+2190-2199,U+21B5,U+2212,U+2215,U+2248,U+2260,U+2264-2265,\
 U+2502,U+2505,U+25A0-25A1,U+25B6,U+25CF,U+2605,U+2610-2611,U+2630,U+2713-2714,\
 U+2717,U+2726,U+FEFF,U+FFFD"
-pyftsubset ../crates/scoria/assets/fonts/Inter-Regular.ttf --unicodes="$U" \
+pyftsubset ../scoria/crates/scoria/assets/fonts/Inter-Regular.ttf --unicodes="$U" \
   --layout-features=kern,liga,calt,tnum,ccmp,mark,mkmk \
   --flavor=woff2 --output-file=sites/scoria/assets/fonts/inter-400.woff2
 ```
 
 ## The recordings
 
-`assets/img/app/` is a copy of `docs/img/app/` in this repository — the GIFs and screenshots
-the README is illustrated with, made by `tools/readme-recording` over the control socket. The
-builder publishes what is under `assets/`, so they have to live here too; `just site-media`
-from the repository root re-cuts the copy, the way the logo's copies are re-cut from the
-master. Change a recording at the source, not here.
+`assets/img/app/` is a copy of `docs/img/app/` in Scoria's repository — the GIFs and screenshots
+its README is illustrated with, made by `tools/readme-recording` over the control socket. The
+builder publishes what is under `assets/`, so they have to live here too; `just media`
+re-cuts the copy, the way the logo's copies are re-cut from the master. Change a recording at
+the source, not here.
 
 They are 3.5 MB together and every one is `loading="lazy"` with its intrinsic `width` and
 `height` in the markup, so a page costs its text until the reader scrolls to the figure, and
@@ -124,14 +132,22 @@ written. Android and iOS deliberately match nothing — there is no build for ei
 ## The marks
 
 `assets/logo.svg` is the full mark, a byte-for-byte copy of
-`docs/img/marks/clast-orange.svg` in this repository. The pages show
+`docs/img/marks/clast-orange.svg` in Scoria's repository. The pages show
 `assets/logo-small.svg` instead, in the top bar and on the home page: a copy of
-`docs/img/marks/clast-small-orange.svg`, the version simplified for small sizes. `just marks`
-writes both. `assets/favicon.svg` is written by `tools/app-icons/cut.py` beside the app icons:
-the same small cut, on a rounded square of paper. The plate is paper rather than the
+`docs/img/marks/clast-small-orange.svg`, the version simplified for small sizes.
+`assets/favicon.svg` is a copy of `docs/img/marks/favicon.svg`, which Scoria's
+`tools/app-icons/cut.py` writes beside the app icons: the same small cut, on a rounded square
+of paper. `just marks` copies all three; change a mark at the source, not here.
+The plate is paper rather than the
 near-black the old mark sat on: the outline is `#221f1f` and disappears into a
 dark tile. The accent tokens in `assets/scoria.css` are the marks' own inks;
 the palette is fixed in `docs/scoria/Scoria.md`.
+
+## The release notes
+
+`content/releases.html` is a copy of `docs/releases.html` in Scoria's repository. The app
+compiles that file in and shows the running version's section under "Show release notes", so
+the notes are written there, with the version bump, and `just releases` brings them here.
 
 ## Deploying
 

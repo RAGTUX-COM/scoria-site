@@ -316,7 +316,7 @@ html[data-layout="doc"] main { padding-top:38px; }
 .tier .price { letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
 
 /* ---------- screenshots and recordings ----------
-   The README's own captures (docs/img/app, copied in by `just site-media`).
+   The README's own captures (docs/img/app, copied in by `just media`).
    A figure is the full column width with its caption under it in the small
    dim face, and the image carries its intrinsic size in the markup so the
    page does not reflow when a 900 KB recording finally arrives. */
