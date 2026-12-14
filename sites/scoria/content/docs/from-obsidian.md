@@ -70,7 +70,7 @@ your other devices.
 
 3. **Edit your real vault, with a current backup.** Check your first edits in Obsidian. If you
    use git, `git diff` shows what changed. If something changed that you did not change, please
-   [report it](https://github.com/ragtux/scoria/issues). Remove anything private from the
+   [report it](https://github.com/RAGTUX-COM/Scoria/issues). Remove anything private from the
    report first.
 
 > **Warning** Scoria passed its editing test on 9 November 2026: a week of use in both Scoria
@@ -95,7 +95,7 @@ You can have both apps open on the same vault. Two things to know:
 
 If a note looks different, or a link opens a different note, check [what
 differs](/docs/reference/differences/) first. If it is not listed, please
-[report it](https://github.com/ragtux/scoria/issues).
+[report it](https://github.com/RAGTUX-COM/Scoria/issues).
 
 ## Things that will feel different
 

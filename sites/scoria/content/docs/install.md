@@ -81,7 +81,7 @@ shasum -a 256 -c --ignore-missing SHA256SUMS     # macOS
 On Windows, run `Get-FileHash` on the file in PowerShell and compare the result with the line
 for that file in `SHA256SUMS`. The [releases page](/releases/) covers the signature too.
 
-Releases are published on [GitHub](https://github.com/ragtux/scoria/releases) for all three
+Releases are published on [GitHub](https://github.com/RAGTUX-COM/Scoria/releases) for all three
 systems and on [git.ragtux.com](https://git.ragtux.com/ragtux/scoria/releases) for Linux only.
 Both are built from the same `v*` tag and commit.
 
@@ -105,7 +105,7 @@ The toolchain is pinned by `rust-toolchain.toml`, and the dependency set is pinn
 `Cargo.lock`. Build with `--locked` and let the lock file decide:
 
 ```shell
-git clone https://github.com/ragtux/scoria
+git clone https://github.com/RAGTUX-COM/Scoria scoria
 cd scoria
 cargo build --release --locked -p scoria
 cargo test --workspace            # library suites, including the conformance ratchets

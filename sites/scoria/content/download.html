@@ -12,7 +12,7 @@ description: Download Scoria 0.8.1 for Windows, macOS or Linux, with steps for o
   </p>
   <div class="btn-row">
     <a class="btn primary" id="dl-main" data-dl-main
-       href="https://github.com/ragtux/scoria/releases/latest/download/scoria-linux-x86_64.tar.gz">Download for Linux</a>
+       href="https://github.com/RAGTUX-COM/Scoria/releases/latest/download/scoria-linux-x86_64.tar.gz">Download for Linux</a>
     <a class="btn" href="/releases/">What's new in 0.8.1</a>
   </div>
 </section>
@@ -23,7 +23,7 @@ description: Download Scoria 0.8.1 for Windows, macOS or Linux, with steps for o
     <div class="dl" data-platform="windows">
       <h3>Windows</h3>
       <p class="os">Windows 10 or 11 · x86-64 · <code>.zip</code> · about 24 MB</p>
-      <a class="btn" href="https://github.com/ragtux/scoria/releases/latest/download/scoria-windows-x86_64.zip">Download 0.8.1</a>
+      <a class="btn" href="https://github.com/RAGTUX-COM/Scoria/releases/latest/download/scoria-windows-x86_64.zip">Download 0.8.1</a>
       <ul>
         <li>For 64-bit Intel or AMD computers; tested on Windows 11</li>
         <li>Needs graphics that support Direct3D 11</li>
@@ -32,7 +32,7 @@ description: Download Scoria 0.8.1 for Windows, macOS or Linux, with steps for o
     <div class="dl" data-platform="macos">
       <h3>macOS</h3>
       <p class="os">Apple silicon · <code>.tar.gz</code> · about 23 MB</p>
-      <a class="btn" href="https://github.com/ragtux/scoria/releases/latest/download/scoria-macos-aarch64.tar.gz">Download 0.8.1</a>
+      <a class="btn" href="https://github.com/RAGTUX-COM/Scoria/releases/latest/download/scoria-macos-aarch64.tar.gz">Download 0.8.1</a>
       <ul>
         <li>For Macs with an M1 chip or later</li>
         <li>There is no version for Intel Macs. To check yours, open <em>Apple menu › About
@@ -42,7 +42,7 @@ description: Download Scoria 0.8.1 for Windows, macOS or Linux, with steps for o
     <div class="dl" data-platform="linux">
       <h3>Linux</h3>
       <p class="os">x86-64 · <code>.tar.gz</code> · about 30 MB</p>
-      <a class="btn" href="https://github.com/ragtux/scoria/releases/latest/download/scoria-linux-x86_64.tar.gz">Download 0.8.1</a>
+      <a class="btn" href="https://github.com/RAGTUX-COM/Scoria/releases/latest/download/scoria-linux-x86_64.tar.gz">Download 0.8.1</a>
       <ul>
         <li>Needs a Vulkan graphics driver; works on Wayland and X11</li>
         <li>On NixOS, see the <a href="/docs/install/#on-nixos">extra step</a></li>
@@ -51,7 +51,7 @@ description: Download Scoria 0.8.1 for Windows, macOS or Linux, with steps for o
   </div>
   <p class="dim small" style="margin-top:18px">
     Scoria is developed and used daily on Linux. The Windows and macOS versions are run on real
-    computers but get far less use, so <a href="https://github.com/ragtux/scoria/issues">problem
+    computers but get far less use, so <a href="https://github.com/RAGTUX-COM/Scoria/issues">problem
     reports</a> are especially useful.
   </p>
 </section>
@@ -137,7 +137,7 @@ description: Download Scoria 0.8.1 for Windows, macOS or Linux, with steps for o
   </p>
   <p>
     Each release includes
-    <a href="https://github.com/ragtux/scoria/releases/latest/download/SHA256SUMS"><code>SHA256SUMS</code></a>. Check your download with
+    <a href="https://github.com/RAGTUX-COM/Scoria/releases/latest/download/SHA256SUMS"><code>SHA256SUMS</code></a>. Check your download with
     <code>sha256sum -c --ignore-missing SHA256SUMS</code> on Linux,
     <code>shasum -a 256 -c --ignore-missing SHA256SUMS</code> on macOS, or
     <code>Get-FileHash</code> on Windows.
@@ -163,7 +163,7 @@ cd scoria-v0.8.1-x86_64-unknown-linux-gnu
     release at a time after a run on a real GPU, so build with <code>--locked</code> and let
     <code>Cargo.lock</code> decide.
   </p>
-  <figure class="code"><span class="code-lang">shell</span><pre><code>git clone https://github.com/ragtux/scoria
+  <figure class="code"><span class="code-lang">shell</span><pre><code>git clone https://github.com/RAGTUX-COM/Scoria scoria
 cd scoria
 cargo build --release --locked -p scoria    # on NixOS: inside nix-shell
 cargo test --workspace                      # the library suites, including the ratchets
@@ -172,7 +172,7 @@ cargo test --workspace                      # the library suites, including the 
     <div class="card">
       <span class="k">Mirrors</span>
       <h3>Two forges, one history</h3>
-      <p>The repository lives on <a href="https://github.com/ragtux/scoria">GitHub</a> and on
+      <p>The repository lives on <a href="https://github.com/RAGTUX-COM/Scoria">GitHub</a> and on
       <a href="https://git.ragtux.com/ragtux/scoria">git.ragtux.com</a>, and a <code>v*</code>
       tag pushed to both builds a release on both. Either is a fine place to clone from; issues
       and patches are read on both.</p>

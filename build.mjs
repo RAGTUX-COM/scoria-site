@@ -12,6 +12,7 @@
 
 import { readFile, writeFile, mkdir, readdir, stat, cp, rm } from 'node:fs/promises';
 import { existsSync, watch } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
@@ -46,6 +47,22 @@ function routeOf(rel) {
     return { url: `/${d}/`, file: `${d}/index.html` };
   }
   return { url: `/${noExt}/`, file: `${noExt}/index.html` };
+}
+
+// path (relative to dir, with /) -> YYYY-MM-DD of the newest commit touching it.
+// One `git log` for the whole tree; the first date seen for a path is its newest.
+function lastCommitDates(dir) {
+  const dates = new Map();
+  try {
+    const log = execFileSync('git', ['log', '--format=%x00%cs', '--name-only', '--relative', '--', '.'],
+      { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 << 20 });
+    let day = null;
+    for (const line of log.split('\n')) {
+      if (line.startsWith('\0')) day = line.slice(1);
+      else if (line && day && !dates.has(line)) dates.set(line, day);
+    }
+  } catch { /* not a checkout, or no git: no dates */ }
+  return dates;
 }
 
 async function buildSite(name) {
@@ -100,6 +117,7 @@ async function buildSite(name) {
 
     if (data.noindex !== true) {
       index.push({
+        src: rel.split(path.sep).join('/'),
         u: url,
         t: title,
         d: data.description || '',
@@ -111,9 +129,16 @@ async function buildSite(name) {
     }
   }
 
+  // <lastmod> is the date of the last commit that touched the page's source,
+  // which is what a crawler wants to know: when the words changed, not when the
+  // site was last rebuilt. Outside a git checkout the sitemap goes without.
+  const changed = lastCommitDates(contentDir);
+  const urls = index.map((p) => {
+    const day = changed.get(p.src);
+    return `  <url><loc>https://${site.host}${p.u}</loc>${day ? `<lastmod>${day}</lastmod>` : ''}</url>`;
+  }).join('\n');
+  for (const p of index) delete p.src;
   await writeFile(path.join(out, 'search-index.json'), JSON.stringify(index));
-
-  const urls = index.map((p) => `  <url><loc>https://${site.host}${p.u}</loc></url>`).join('\n');
   await writeFile(path.join(out, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   await writeFile(path.join(out, 'robots.txt'),
@@ -121,7 +146,7 @@ async function buildSite(name) {
 
   // 404: the template with a short body, served by the host for unknown paths.
   await writeFile(path.join(out, '404.html'), page({
-    site, url: '/404', title: 'Page not found', layout: 'page',
+    site, url: '/404', title: 'Page not found', layout: 'page', noindex: true,
     description: 'That page is not here.',
     html: `<h1>Page not found</h1>\n${site.notFound || `<p>That address is not part of this site. The <a href="${site.baseUrl}docs/">manual's contents</a> is a good place to pick the thread back up.</p>`}`,
     toc: [],

@@ -169,7 +169,7 @@ Dropbox, or Obsidian Sync itself: they all move files, and files are all Scoria 
 This list is maintained against `docs/scoria/Development.md` in the repository, which carries
 the per-item status and the gate notes. If you find something missing from it — a difference
 you hit that is not written here — that is worth
-[reporting](https://github.com/ragtux/scoria/issues) in its own right.
+[reporting](https://github.com/RAGTUX-COM/Scoria/issues) in its own right.
 
 ## Next
 

@@ -8,7 +8,7 @@ description: Scoria is free software under the MIT license, from RAGTUX LLC. Wha
 
 Scoria is free software published by RAGTUX LLC, a Minnesota limited liability company.
 This page says what that means in ordinary words. The words that actually bind are in
-[LICENSE](https://github.com/ragtux/scoria/blob/main/LICENSE) in the repository; where
+[LICENSE](https://github.com/RAGTUX-COM/Scoria/blob/main/LICENSE) in the repository; where
 this page and that file differ, the file governs.
 
 ## The license
@@ -77,7 +77,7 @@ site works and are not shared. The company's full statement is at
 
 | For | Address |
 |---|---|
-| Bugs, patches, feature discussion | [GitHub issues](https://github.com/ragtux/scoria/issues) or [git.ragtux.com](https://git.ragtux.com/ragtux/scoria/issues) |
+| Bugs, patches, feature discussion | [GitHub issues](https://github.com/RAGTUX-COM/Scoria/issues) or [git.ragtux.com](https://git.ragtux.com/ragtux/scoria/issues) |
 | Anything else about Scoria | [support@ragtux.com](mailto:support@ragtux.com) |
 | Licensing and legal | [legal@ragtux.com](mailto:legal@ragtux.com) |
 | Privacy | [privacy@ragtux.com](mailto:privacy@ragtux.com) |

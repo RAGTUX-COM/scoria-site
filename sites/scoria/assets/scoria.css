@@ -7,6 +7,14 @@
      (crates/scoria/assets/fonts), so the manual and the app read as one thing.
    - A near-black warm neutral ramp in place of the blue-grey one, and paper
      rather than white in the light theme.
+   - A rail, not a top bar: the brand, search, the main links and the manual's
+     contents run down the left edge (lib/template.mjs, "shell": "rail"), and
+     on a phone fold into a top bar and a drawer.
+   - A ground, not a fill: the near-black carries a fine grain, the porous
+     stone the app is named for, and the ember glow the social card is lit
+     with (#ff5721, "the glow on the social card" in docs/scoria/Scoria.md),
+     rising from the lower left. Both sit behind everything, fixed, and stay
+     far below the contrast of the text.
    - Chrome removed: cards lose their fill and their box and keep one hairline
      rule above them, section rules run the full width of the window, and radii
      drop to 3 px. Structure comes from the lines and the whitespace, not from
@@ -46,6 +54,7 @@
      1120 px keeps the hero's measure honest. Manual pages keep 1480. */
   --page:1120px;
   --bar:60px;
+  --rail:264px;
   --measure:70ch;
   --r:3px;
 
@@ -59,6 +68,9 @@
   /* --pop, orange in the shared sheet, is red here: it marks warnings, and
      beside an orange accent an orange warning stops reading as one. */
   --pop:#f2545b; --c-source:#d98324; --c-depth:#3fb27f;
+
+  /* the ground: the glow's two pools and the grain's strength */
+  --glow:rgba(255,87,33,.15); --glow-far:rgba(255,87,33,.055); --grain:.07;
 }
 :root[data-theme="light"] {
   --bg:#fbfaf8; --panel:#fff; --raise:#f2f0ec; --border:#e5e2db; --widget:#f2f0ec;
@@ -66,6 +78,7 @@
   --shadow:0 18px 50px rgba(30,25,18,.10);
   --accent:#a6462c; --accent-fg:#fff; --accent-soft:rgba(166,70,44,.09);
   --pop:#c0392b; --c-source:#9a5a00; --c-depth:#157a52;
+  --glow:rgba(255,87,33,.10); --glow-far:rgba(255,87,33,.04); --grain:.05;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
@@ -74,6 +87,7 @@
     --shadow:0 18px 50px rgba(30,25,18,.10);
     --accent:#a6462c; --accent-fg:#fff; --accent-soft:rgba(166,70,44,.09);
     --pop:#c0392b; --c-source:#9a5a00; --c-depth:#157a52;
+    --glow:rgba(255,87,33,.10); --glow-far:rgba(255,87,33,.04); --grain:.05;
   }
 }
 
@@ -86,7 +100,30 @@ body {
   font-feature-settings:'liga' 1, 'calt' 1, 'cv05' 1;
   letter-spacing:-.003em;
 }
-html { scroll-padding-top:calc(var(--bar) + 20px); }
+html { scroll-padding-top:28px; }
+
+/* ---------- the ground ----------
+   Two fixed layers under the page. The glow: a wide pool of the brand orange
+   low on the left, where the social card has it, and a faint one opposite so
+   the top right is not dead black. The grain: fractal noise, white specks on
+   dark (dark specks on paper, by the blend), tiled at 240 px. Fixed rather than
+   attached to the body's background, which would repaint on every scroll. */
+body::before, body::after {
+  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+}
+body::before {
+  background:
+    radial-gradient(ellipse 70% 60% at 24% 112%, var(--glow), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% -6%, var(--glow-far), transparent 70%);
+}
+body::after {
+  opacity:var(--grain); mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.2 -1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+:root[data-theme="light"] body::after { mix-blend-mode:multiply; filter:invert(1); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) body::after { mix-blend-mode:multiply; filter:invert(1); }
+}
 ::selection { background:var(--accent-soft); }
 
 /* The shared sheet's micro-label idiom, restated in the mono face. Card
@@ -95,32 +132,76 @@ html { scroll-padding-top:calc(var(--bar) + 20px); }
   font-family:var(--mono); font-weight:400;
 }
 
-/* ---------- the shell, held narrower ---------- */
-.shell { max-width:var(--page); padding:0 28px; }
-.topbar .bar, .footer .bar { max-width:var(--page); padding:0 28px; height:var(--bar); }
+/* ---------- the stage: everything right of the rail ----------
+   The footer is pushed to the bottom of a short page rather than floating
+   under its last paragraph. */
+.stage { margin-left:var(--rail); min-height:100vh; display:flex; flex-direction:column; }
+.stage > .shell { flex:1; width:100%; }
+.shell { max-width:var(--page); padding:0 44px; }
+.footer .bar { max-width:var(--page); padding:0 44px; }
 main { padding:0 0 96px; }
-html[data-layout="doc"] main { padding-top:38px; }
+html[data-layout="doc"] main { padding-top:64px; }
+/* A manual page is the text and its contents rail; the manual's own sidebar
+   is in the rail now. */
+.stage .shell.doc { max-width:1200px; grid-template-columns:minmax(0,1fr) 196px; gap:56px; }
+.stage .toc { top:0; max-height:100vh; padding-top:70px; }
 
-/* ---------- top bar ---------- */
-.topbar {
-  background:color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter:blur(14px) saturate(140%);
+/* ---------- the rail ---------- */
+.rail {
+  position:fixed; inset:0 auto 0 0; width:var(--rail); z-index:40;
+  display:flex; flex-direction:column;
+  border-right:1px solid var(--border);
 }
-/* The wordmark in normal case, tight, the way a product signs itself; the
-   shared sheet's tracked-out uppercase belongs to ragtux.com. */
-.wordmark {
-  font-size:17.5px; font-weight:600; letter-spacing:-.02em; text-transform:none; gap:8px;
+/* The frosting is a layer of its own: a backdrop-filter on .rail itself would
+   make it the containing block of the phone drawer, which is position:fixed
+   and has to measure against the window, not the 60 px bar. */
+.rail::before {
+  content:''; position:absolute; inset:0; z-index:-1;
+  background:color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter:blur(16px) saturate(140%);
 }
-.wordmark-mark { height:1.5em; }
-.wordmark:hover { color:var(--head); }
-.mainnav a { font-size:14px; border-radius:var(--r); color:var(--dim); padding:5px 9px; }
-.mainnav a.on { background:transparent; color:var(--head); }
-.bar-right { gap:8px; }
+.rail-head { display:flex; align-items:center; justify-content:space-between; padding:30px 24px 26px; }
+.rail-body { flex:1; min-height:0; display:flex; flex-direction:column; padding:0 24px; }
+
+/* The mark and Anya's wordmark, the sheet's lockup set on one line. The word is
+   docs/img/marks/wordmark.svg used as a mask, so it is painted in the heading
+   ink on either theme and the file stays a byte copy; the text under it is
+   still the site's name, for anything that reads rather than looks. */
+.wordmark { gap:11px; color:var(--head); }
+.wordmark:hover { color:var(--head); text-decoration:none; }
+.wordmark-mark { height:30px; }
+.wordmark-text {
+  display:block; width:84px; height:21px; overflow:hidden; color:transparent; font-size:12px;
+  background:var(--head);
+  -webkit-mask:url(wordmark.svg) left center / contain no-repeat;
+          mask:url(wordmark.svg) left center / contain no-repeat;
+}
+
 .search input, .theme-btn, .menu-btn { border-radius:var(--r); }
-.search input { font-size:13.5px; background:transparent; }
+.rail .search input, .rail .search input:focus {
+  width:100%; font-size:13.5px; padding:7px 10px; background:var(--panel);
+}
 .search input:focus { border-color:var(--dim); background:var(--widget); }
-.search .results { border-radius:var(--r); }
+/* Results open out of the rail over the page, wider than the rail itself. */
+.rail .search .results { left:0; right:auto; width:min(460px, calc(100vw - 40px)); border-radius:var(--r); }
 .search .results a { border-radius:var(--r); }
+
+.rail-nav { display:flex; flex-direction:column; gap:1px; margin:18px -10px 0; }
+.rail-nav a {
+  color:var(--text); font-size:14.5px; font-weight:500; letter-spacing:-.01em;
+  padding:6px 10px; border-radius:var(--r);
+}
+.rail-nav a:hover { background:var(--raise); color:var(--head); text-decoration:none; }
+.rail-nav a.on { color:var(--accent); }
+
+.rail-manual {
+  flex:1; min-height:0; overflow-y:auto; scrollbar-width:thin;
+  margin:18px -12px 0 0; padding:20px 12px 20px 0; border-top:1px solid var(--border);
+  font-size:13.5px;
+}
+.rail-foot { display:flex; gap:8px; margin-top:auto; padding:16px 0 24px; border-top:1px solid var(--border); }
+.rail-foot .cta { flex:1; text-align:center; padding:8px 13px; font-size:14px; }
+.rail-foot .theme-btn { width:38px; height:auto; background:transparent; }
 
 /* ---------- actions ----------
    Ink on paper, inverted, for the one action that matters on a page; a hairline
@@ -183,9 +264,7 @@ html[data-layout="doc"] main { padding-top:38px; }
 .prose .callout { border-radius:0; border:0; border-left:2px solid var(--accent); background:transparent; padding:2px 0 2px 20px; }
 .prose .callout .callout-label { font-family:var(--mono); font-weight:400; font-size:11px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:.5em; }
 
-/* ---------- the rails ---------- */
-.sidebar, .toc { top:var(--bar); max-height:calc(100vh - var(--bar)); }
-.sidebar { font-size:13.5px; padding-top:38px; }
+/* ---------- the manual's contents and on-this-page ---------- */
 .side-group { margin-bottom:26px; }
 .side-group h4, .toc h4 { font-size:10px; letter-spacing:.14em; color:var(--dim); font-weight:400; margin-bottom:9px; }
 .side-group li a, .toc li a { padding-top:4.5px; padding-bottom:4.5px; }
@@ -206,14 +285,7 @@ html[data-layout="doc"] main { padding-top:38px; }
 .foot-links a:hover { color:var(--head); }
 
 /* ---------- hero ---------- */
-.hero { padding:104px 0 88px; }
-/* The repository's own mark, which carries its colours whatever the theme —
-   the point of a brand mark. The shared sheet frames .prose img for
-   screenshots; a logo is not one, and it needs its own line. */
-.hero .mark {
-  display:block; width:72px; height:auto; margin:0 0 26px;
-  border:0; border-radius:0;
-}
+.hero { padding:96px 0 88px; }
 .hero h1 {
   font-size:clamp(2.6rem, 6.4vw, 4.4rem); line-height:1.0; letter-spacing:-.04em;
   font-weight:600; max-width:18ch; margin:0 0 .32em;
@@ -231,13 +303,13 @@ html[data-layout="doc"] main { padding-top:38px; }
 .hero .badge.pre { color:var(--pop); border-color:color-mix(in srgb, var(--pop) 40%, transparent); }
 
 /* ---------- sections ----------
-   One hairline per section, running the full width of the window rather than
+   One hairline per section, running the full width of the stage rather than
    stopping at the content column. The rule is the only furniture a section
    gets; the rest is air. */
 .band { padding:88px 0; border-top:0; position:relative; }
 .band::before {
   content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
-  width:100vw; height:1px; background:var(--border); pointer-events:none;
+  width:calc(100vw - var(--rail)); height:1px; background:var(--border); pointer-events:none;
 }
 /* A band heading is a section opener, not a rule in a manual: the hairline
    and the top padding .prose h2 carries come off again. */
@@ -316,7 +388,7 @@ html[data-layout="doc"] main { padding-top:38px; }
 .tier .price { letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
 
 /* ---------- screenshots and recordings ----------
-   The README's own captures (docs/img/app, copied in by `just media`).
+   The README's own captures (docs/img/app, copied in by `jig media`).
    A figure is the full column width with its caption under it in the small
    dim face, and the image carries its intrinsic size in the markup so the
    page does not reflow when a 900 KB recording finally arrives. */
@@ -357,13 +429,36 @@ figure.shot figcaption {
 .notice strong { font-weight:600; }
 
 /* ---------- responsive ---------- */
-@media (max-width:1180px) {
-  html[data-layout="doc"] .topbar .bar, html[data-layout="doc"] .footer .bar { max-width:1480px; }
+@media (max-width:1280px) {
+  .stage .shell.doc { grid-template-columns:minmax(0,1fr); }
+  .stage .toc { display:none; }
 }
+@media (max-width:1080px) {
+  :root { --rail:232px; }
+  .shell, .footer .bar { padding:0 32px; }
+}
+/* A phone: the rail's head is a top bar, and the rest of it is the drawer the
+   menu button opens (site.js toggles .open on #sidebar). */
 @media (max-width:880px) {
-  .shell, .topbar .bar, .footer .bar { padding:0 20px; }
-  .mainnav { inset:var(--bar) 0 auto 0; }
-  .sidebar { inset:var(--bar) 0 0 0; padding:20px 20px 60px; }
+  html { scroll-padding-top:calc(var(--bar) + 20px); }
+  .rail {
+    position:sticky; inset:auto; top:0; width:auto; height:var(--bar);
+    border-right:0; border-bottom:1px solid var(--border);
+  }
+  .rail-head { height:var(--bar); padding:0 20px; }
+  .rail .menu-btn { order:0; display:block; }
+  .rail-body {
+    position:fixed; inset:var(--bar) 0 0 0; display:none; overflow-y:auto;
+    padding:20px 20px 0; background:var(--bg);
+  }
+  .rail-body.open { display:flex; }
+  .rail-manual { flex:none; overflow:visible; }
+  .rail-foot { position:sticky; bottom:0; background:var(--bg); }
+  .rail-foot .cta { display:block; }
+  .stage { margin-left:0; min-height:0; }
+  .band::before { width:100vw; }
+  html[data-layout="doc"] main { padding-top:36px; }
+  .shell, .footer .bar { padding:0 20px; }
   .hero { padding:64px 0 52px; }
   .hero h1 { max-width:none; }
   .band { padding:60px 0; }
