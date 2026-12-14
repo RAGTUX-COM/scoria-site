@@ -32,7 +32,7 @@ resolved a newer `gpui` from crates.io, which is stale and crashes on NVIDIA. Re
 
 > **Note** The Windows and macOS builds are run on real hardware, but for a fraction of the
 > hours Linux gets. If one of them fails to start, that is worth an
-> [issue](https://github.com/ragtux/scoria/issues) — include the terminal output.
+> [issue](https://github.com/RAGTUX-COM/Scoria/issues) — include the terminal output.
 
 ## Nothing renders bold
 
@@ -74,7 +74,7 @@ differs](/docs/reference/differences/).
 
 A `.base` opens as a table, cards, list or kanban, and a `.canvas` in a canvas view. Check
 that the file opens in Obsidian. If it opens there and not in Scoria, that is a bug worth
-[reporting](https://github.com/ragtux/scoria/issues) with the file. [Formats](/docs/reference/formats/)
+[reporting](https://github.com/RAGTUX-COM/Scoria/issues) with the file. [Formats](/docs/reference/formats/)
 covers both.
 
 ## A link opened the wrong note
@@ -91,7 +91,7 @@ So `[[Zed]]` in `Long/Way/Down/C.md` goes to `Zed.md` at the root, not to the si
 force a specific file, write more of the path: `[[Long/Way/Down/Zed]]`.
 
 If Scoria and Obsidian disagree about where a link goes, that *is* a bug — please
-[report it](https://github.com/ragtux/scoria/issues) with the two paths and the link text.
+[report it](https://github.com/RAGTUX-COM/Scoria/issues) with the two paths and the link text.
 
 ## A note looks different from Obsidian
 
@@ -162,7 +162,7 @@ permanent — see [tier 4](/docs/reference/compatibility/).
 
 ## Reporting a bug
 
-[GitHub issues](https://github.com/ragtux/scoria/issues) or
+[GitHub issues](https://github.com/RAGTUX-COM/Scoria/issues) or
 [git.ragtux.com](https://git.ragtux.com/ragtux/scoria/issues). What helps:
 
 - Your platform, and whether you built from source or downloaded a release.

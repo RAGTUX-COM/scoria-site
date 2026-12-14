@@ -148,7 +148,7 @@ GPU before the bump is committed.
 
 ## Where the source is
 
-[github.com/ragtux/scoria](https://github.com/ragtux/scoria) and
+[github.com/RAGTUX-COM/Scoria](https://github.com/RAGTUX-COM/Scoria) and
 [git.ragtux.com/ragtux/scoria](https://git.ragtux.com/ragtux/scoria). The specification and
 the development notes live in `docs/scoria`, which is itself an Obsidian vault — dogfooded by
 Scoria, so anything the two apps disagree about in it is a bug or a specification gap.

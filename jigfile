@@ -1,0 +1,104 @@
+# scoria.cc: the site and the manual for Scoria (https://github.com/RAGTUX-COM/Scoria)
+#
+#   jig                 list everything
+#   jig serve           build, then serve on http://localhost:4321/
+#   jig sync            re-copy everything mastered in Scoria's repository
+#   jig --ui            the same recipes as web forms
+#
+# jig: https://github.com/RAGTUX-COM/jig (the language: https://jig.ragtux.com/jigfile)
+# Publishing is the nix repository's `jig deploy scoria`, which runs `npm run build`
+# here and rsyncs dist/scoria; nothing in this file touches the server.
+
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+# The Scoria checkout media, marks, releases and social copy from: beside this
+# repository, unless SCORIA_REPO names another
+scoria := env("SCORIA_REPO", parent_dir(jigfile_dir()) / "scoria")
+
+# --- the site -----------------------------------------------------------------
+
+# Build scoria.cc into dist/scoria
+#
+# Exits 1 if any internal link or in-page anchor does not resolve.
+[group("site")]
+build: npm
+    npm run build
+
+# Build scoria.cc and serve it
+[group("site")]
+[example("jig serve")]
+[example("jig serve --watch", "Rebuild on every change under sites/ and shared/")]
+[example("jig serve --port 8080")]
+serve(
+    --watch -w,                               # Rebuild on every change (restart for a change to lib/ or build.mjs)
+    --port -p: int(1024..65535) = 4321,       # Port on 127.0.0.1
+): npm
+    export PORT="$port"
+    if [ "$watch" = true ]; then npm run watch; else npm run serve; fi
+
+# Remove the build output
+[group("site")]
+clean:
+    rm -rf dist
+
+# --- copies from Scoria's repository --------------------------------------------
+#
+# Each of these is mastered in Scoria's repository and only copied here: change
+# it there, then re-copy. See README.md for what each one is.
+
+# Re-copy the README's recordings from Scoria's docs/img/app
+[group("copies")]
+media: scoria-repo
+    cp -f {{scoria}}/docs/img/app/*.gif {{scoria}}/docs/img/app/*.png sites/scoria/assets/img/app/
+    echo "sites/scoria/assets/img/app refreshed from {{{scoria}}}/docs/img/app"
+
+# Re-copy the logo, the small logo, the favicon and the wordmark from Scoria's docs/img/marks
+[group("copies")]
+marks: scoria-repo
+    marks={{scoria}}/docs/img/marks
+    cp -f "$marks/clast-orange.svg" sites/scoria/assets/logo.svg
+    cp -f "$marks/clast-small-orange.svg" sites/scoria/assets/logo-small.svg
+    cp -f "$marks/favicon.svg" sites/scoria/assets/favicon.svg
+    cp -f "$marks/wordmark.svg" sites/scoria/assets/wordmark.svg
+    echo "sites/scoria/assets logo.svg, logo-small.svg, favicon.svg and wordmark.svg refreshed from $marks"
+
+# Re-copy the releases page from Scoria's docs/releases.html, the copy the app compiles in
+[group("copies")]
+releases: scoria-repo
+    cp -f {{scoria}}/docs/releases.html sites/scoria/content/releases.html
+    echo "sites/scoria/content/releases.html refreshed from {{{scoria}}}/docs/releases.html"
+
+# Cut the share image (og:image) from Scoria's docs/img/social-preview.png
+#
+# 1200x630, the size link previews ask for, and a JPEG because WhatsApp drops a
+# preview over about 300 KB. ffmpeg comes from nixpkgs when nix-shell is there,
+# so a system ffmpeg built against other libraries is not in the way.
+[group("copies")]
+social: scoria-repo
+    cut=(ffmpeg -loglevel error -y -i {{scoria}}/docs/img/social-preview.png
+         -vf 'scale=1260:630:flags=lanczos,crop=1200:630:0:0' -q:v 3 sites/scoria/assets/og.jpg)
+    if command -v nix-shell >/dev/null; then
+        nix-shell --pure -p ffmpeg-headless --run "$(printf '%q ' "${cut[@]}")"
+    else
+        "${cut[@]}"
+    fi
+    echo "sites/scoria/assets/og.jpg cut from {{{scoria}}}/docs/img/social-preview.png"
+
+# Every copy at once
+[group("copies")]
+sync: media marks releases social
+
+# --- private --------------------------------------------------------------------
+
+# Install the one dependency, marked
+[private]
+npm:
+    npm install --silent
+
+# Stop when there is no Scoria checkout to copy from
+[private]
+scoria-repo:
+    if [ ! -f {{scoria}}/docs/releases.html ]; then
+        echo "no Scoria checkout at {{{scoria}}}: clone it beside this repository or set SCORIA_REPO" >&2
+        exit 1
+    fi

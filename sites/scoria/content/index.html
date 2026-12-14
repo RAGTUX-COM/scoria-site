@@ -1,10 +1,9 @@
 ---
-title: Scoria
+title: Free, open-source Markdown notes app
 layout: page
-description: Scoria is a free notes app for Linux, Windows and macOS. Write, link and search your notes, kept as ordinary files in a folder on your computer. It opens Obsidian vaults with nothing to import. Independent, and not affiliated with Obsidian.
+description: Scoria is a free, open-source notes app for Linux, Windows and macOS. Write, link and search plain Markdown files. It opens Obsidian vaults with nothing to import.
 ---
 <section class="hero">
-  <img class="mark" src="/assets/logo-small.svg" alt="" width="72" height="58">
   <span class="badge pre">Early version · 0.8.1 · keep a backup</span>
   <h1>Write it down. Link it up.</h1>
   <p class="lede">
@@ -14,9 +13,9 @@ description: Scoria is a free notes app for Linux, Windows and macOS. Write, lin
     same notes, with nothing to import.
   </p>
   <div class="btn-row" data-dl-row>
-    <a class="btn primary" data-dl="linux" href="https://github.com/ragtux/scoria/releases/latest/download/scoria-linux-x86_64.tar.gz">Download for Linux</a>
-    <a class="btn" data-dl="windows" href="https://github.com/ragtux/scoria/releases/latest/download/scoria-windows-x86_64.zip">Download for Windows</a>
-    <a class="btn" data-dl="macos" href="https://github.com/ragtux/scoria/releases/latest/download/scoria-macos-aarch64.tar.gz">Download for macOS</a>
+    <a class="btn primary" data-dl="linux" href="https://github.com/RAGTUX-COM/Scoria/releases/latest/download/scoria-linux-x86_64.tar.gz">Download for Linux</a>
+    <a class="btn" data-dl="windows" href="https://github.com/RAGTUX-COM/Scoria/releases/latest/download/scoria-windows-x86_64.zip">Download for Windows</a>
+    <a class="btn" data-dl="macos" href="https://github.com/RAGTUX-COM/Scoria/releases/latest/download/scoria-macos-aarch64.tar.gz">Download for macOS</a>
     <a class="btn" href="#get-it">How to get started</a>
   </div>
   <p class="dim small" style="margin-top:22px">
@@ -184,19 +183,19 @@ description: Scoria is a free notes app for Linux, Windows and macOS. Write, lin
     <div class="dl" data-platform="windows">
       <h3>Windows</h3>
       <p class="os">Windows 10 or 11 · 64-bit Intel or AMD · about 24 MB</p>
-      <a class="btn" href="https://github.com/ragtux/scoria/releases/latest/download/scoria-windows-x86_64.zip">Download</a>
+      <a class="btn" href="https://github.com/RAGTUX-COM/Scoria/releases/latest/download/scoria-windows-x86_64.zip">Download</a>
       <ul><li>Tested on Windows 11</li></ul>
     </div>
     <div class="dl" data-platform="macos">
       <h3>macOS</h3>
       <p class="os">Apple silicon (M1 or later) · about 23 MB</p>
-      <a class="btn" href="https://github.com/ragtux/scoria/releases/latest/download/scoria-macos-aarch64.tar.gz">Download</a>
+      <a class="btn" href="https://github.com/RAGTUX-COM/Scoria/releases/latest/download/scoria-macos-aarch64.tar.gz">Download</a>
       <ul><li>Doesn't run on Macs with an Intel processor</li></ul>
     </div>
     <div class="dl" data-platform="linux">
       <h3>Linux</h3>
       <p class="os">64-bit Intel or AMD · about 30 MB</p>
-      <a class="btn" href="https://github.com/ragtux/scoria/releases/latest/download/scoria-linux-x86_64.tar.gz">Download</a>
+      <a class="btn" href="https://github.com/RAGTUX-COM/Scoria/releases/latest/download/scoria-linux-x86_64.tar.gz">Download</a>
       <ul><li>Needs a graphics driver that supports Vulkan</li></ul>
     </div>
   </div>
@@ -235,7 +234,7 @@ description: Scoria is a free notes app for Linux, Windows and macOS. Write, lin
       <h3>Used most on Linux</h3>
       <p>Scoria is developed and used daily on Linux. The Windows and macOS versions have been
       run on real computers but used far less. If something goes wrong, please
-      <a href="https://github.com/ragtux/scoria/issues">tell us</a>.</p>
+      <a href="https://github.com/RAGTUX-COM/Scoria/issues">tell us</a>.</p>
     </div>
   </div>
   <p class="dim small" style="margin-top:26px">
@@ -249,6 +248,14 @@ description: Scoria is a free notes app for Linux, Windows and macOS. Write, lin
     Want the technical details? Scoria is open source under the MIT license and written in Rust.
     See <a href="/docs/reference/architecture/">how it works</a>,
     <a href="/docs/reference/compatibility/">compatibility test results</a> and the
-    <a href="https://github.com/ragtux/scoria">source code</a>.
+    <a href="https://github.com/RAGTUX-COM/Scoria">source code</a>.
   </p>
 </section>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://scoria.cc/#website","name":"Scoria","url":"https://scoria.cc/","publisher":{"@id":"https://ragtux.com/#org"}},
+{"@type":"Organization","@id":"https://ragtux.com/#org","name":"RAGTUX LLC","url":"https://ragtux.com/"},
+{"@type":"SoftwareApplication","name":"Scoria","url":"https://scoria.cc/","description":"A free, open-source desktop notes app that keeps notes as plain Markdown files and opens Obsidian vaults as they are.","applicationCategory":"UtilitiesApplication","operatingSystem":"Linux, Windows, macOS","downloadUrl":"https://scoria.cc/download/","screenshot":"https://scoria.cc/assets/img/app/workspace.png","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://ragtux.com/#org"},"sameAs":["https://github.com/RAGTUX-COM/Scoria"]}
+]}
+</script>

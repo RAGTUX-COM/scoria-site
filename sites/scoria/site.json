@@ -3,22 +3,27 @@
   "title": "Scoria",
   "host": "scoria.cc",
   "baseUrl": "/",
+  "shell": "rail",
   "description": "Scoria is a free notes app for Linux, Windows and macOS. Write, link and search notes kept as ordinary files on your computer. It opens Obsidian vaults with nothing to import, and is not affiliated with Obsidian.",
   "footer": "Scoria is free software from RAGTUX LLC, under the MIT license. An independent implementation, not affiliated with Obsidian.",
   "mark": "/assets/logo-small.svg",
+  "ogImage": "/assets/og.jpg",
+  "preload": [
+    { "href": "/assets/fonts/inter-400.woff2", "as": "font", "type": "font/woff2" },
+    { "href": "/assets/fonts/inter-600.woff2", "as": "font", "type": "font/woff2" }
+  ],
   "cta": { "text": "Download", "url": "/download/" },
   "styles": ["/assets/scoria.css"],
   "scripts": ["/assets/platform.js"],
   "nav": [
     { "text": "Manual", "url": "/docs/" },
-    { "text": "Releases", "url": "/releases/" },
-    { "text": "Download", "url": "/download/" }
+    { "text": "Releases", "url": "/releases/" }
   ],
   "footerLinks": [
     { "text": "Manual", "url": "/docs/" },
     { "text": "Releases", "url": "/releases/" },
     { "text": "Download", "url": "/download/" },
-    { "text": "Source", "url": "https://github.com/ragtux/scoria" },
+    { "text": "Source", "url": "https://github.com/RAGTUX-COM/Scoria" },
     { "text": "Legal", "url": "/legal/" },
     { "text": "ragtux.com", "url": "https://ragtux.com/" }
   ],
