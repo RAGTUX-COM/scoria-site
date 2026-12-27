@@ -160,6 +160,13 @@ They are listed from `community-plugins.json` and their manifests, and they are 
 Obsidian plugins are JavaScript against an Electron app; Scoria is a native binary. This is
 permanent — see [tier 4](/docs/reference/compatibility/).
 
+## My Scoria plugins or Git sync stopped after updating to 0.9.0
+
+Both now wait for your permission, once for each vault on each computer. For plugins, press
+**Exit Restricted mode** in **Settings → Community plugins** ([Restricted
+mode](/docs/plugins/#restricted-mode)). For Git, run **Git: Allow Git in this vault...** from the
+command palette ([Git in a vault](/docs/app/git/#git-asks-first)).
+
 ## Reporting a bug
 
 [GitHub issues](https://github.com/RAGTUX-COM/Scoria/issues) or

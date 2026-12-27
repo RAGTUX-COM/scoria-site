@@ -5,14 +5,14 @@ description: Scoria's own plugins, an experiment — WebAssembly components that
 
 # Scoria plugins
 
-> **Warning** Scoria plugins are an **experiment**. They are new in release 0.8.1, and the
+> **Warning** Scoria plugins are an **experiment**. They came with release 0.8.1, and the
 > interface will change before it is settled. Obsidian's own community plugins do not run in
 > Scoria and never will; see [what differs from
 > Obsidian](/docs/reference/differences/#not-ever).
 
 A Scoria plugin is a WebAssembly component: one `scoria.wasm` file that runs the same on
 Linux, Windows and macOS. It can add commands to the palette and render fenced code blocks
-of its own languages in reading view. It cannot reach the disk, the network or the clock,
+of its own languages. It cannot reach the disk, the network or the clock,
 and it can read or change your notes only if its manifest asks to and you enable it.
 
 ## Installing one
@@ -24,21 +24,42 @@ A plugin lives where Obsidian keeps its plugins, in a folder named after the plu
 <vault>/.obsidian/plugins/<id>/scoria.wasm
 ```
 
-Then open **Settings → Community plugins**. A Scoria plugin is listed with a toggle, and
-under its name the access its manifest asks for ("May: read the vault, edit the active
-note"). Turn it on and its commands appear in the command palette as `<Plugin name>:
+Then open **Settings → Community plugins**. If the page has only **Exit Restricted mode**, the
+vault is [restricted](#restricted-mode): press it and answer the question first. A Scoria
+plugin is listed with a toggle, and under its name the access its manifest asks for ("May: read
+the vault, edit the active note"). Turn it on and its commands appear in the command palette as `<Plugin name>:
 <command>`, where you can bind hotkeys to them like any other command.
 
 Scoria keeps the list of enabled Scoria plugins in its own file,
 `.obsidian/scoria-community-plugins.json`, not in Obsidian's `community-plugins.json`:
 Obsidian would try to load a `main.js` the folder does not have. The list is part of the
-vault, so a synced vault brings its enabled plugins with it. Enable plugins only from
-people you trust, in vaults you trust.
+vault, so a synced vault brings the list with it, but nothing on it runs until you turn
+Restricted mode off for that vault on that computer.
 
 A plugin that cannot be loaded — a broken manifest, a file that is not a component, a
 command id or a code-block language that is already taken — is reported in the status bar
 and skipped. After replacing a plugin's `scoria.wasm`, turn it off and on again, or reopen
 the vault.
+
+## Restricted mode
+
+**Plugins are off in every vault until you allow them, once for each vault on each computer.**
+This is new in 0.9.0, and it includes vaults whose plugins ran before: a notice says that they
+are not running, and your list of enabled plugins is kept. While a vault is restricted, no
+plugin is loaded, and none of its commands, settings, menu rows or code blocks are there.
+
+To allow them, open **Settings → Community plugins** and press **Exit Restricted mode**. Scoria
+lists each plugin that would start and what it may do. If the list is long, scroll to its end,
+then press **Turn on community plugins**. Do this only in a vault you trust. Your answer also
+covers plugins that are enabled in the vault later, including ones a sync brings.
+
+To stop them again, press **Turn on** in the **Restricted mode** row at the top of the same page.
+Plugins stop at once, in every Scoria window with the vault open.
+
+The answer is kept on your computer, not in the vault, so a vault that somebody sends you cannot
+switch its own plugins on. A vault you move, rename or copy starts restricted again. Scoria does
+not read Obsidian's own Restricted mode, so each app has its own switch. [Git in a
+vault](/docs/app/git/#git-asks-first) asks in the same way.
 
 ## What a plugin may do
 
@@ -85,8 +106,9 @@ crashes, is reported and started again, so its other commands keep working.
 
 ## Code blocks
 
-A plugin can claim fence languages. In reading view, a fenced block in one of them is
-replaced by the Markdown the plugin makes from it, drawn like the rest of the note:
+A plugin can claim fence languages. In reading view, and in Live Preview while the cursor is
+outside it, a fenced block in one of them is replaced by the Markdown the plugin makes from it,
+drawn like the rest of the note:
 
 ````markdown
 ```chart
@@ -101,8 +123,8 @@ draw the block, the block's source is shown with the plugin's message, in the re
 that does not parse is drawn in.
 
 A code block is drawn from the block alone: the plugin reads nothing from the vault while
-it does it, so the same block always comes out the same and is not computed twice. Live
-Preview still shows these blocks as source. `mermaid`, `query` and `base` are Obsidian's
+it does it, so the same block always comes out the same and is not computed twice.
+`mermaid`, `query` and `base` are Obsidian's
 own languages, and no plugin can claim them.
 
 ## Building one
@@ -147,6 +169,9 @@ and may call:
 
 ## Not there yet
 
-Settings tabs, views of a plugin's own, menus, events, editor decorations and network
-access are not part of the interface. Restricted mode, Obsidian's switch that turns
-community plugins off, is not read: where Obsidian keeps it is not yet known.
+Views of a plugin's own, editor decorations and network access are not part of the interface.
+
+Release 0.9.0 added settings tabs, rows in the file and editor menus, suggest modals, events and
+`obsidian://` links. The tables above do not list them yet; the sample plugin's
+[README](https://github.com/RAGTUX-COM/Scoria/tree/main/examples/community-plugin) shows how each
+is used.
