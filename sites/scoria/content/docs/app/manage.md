@@ -134,5 +134,6 @@ link is a reminder, a silently removed one is lost information.
 
 ## Next
 
+- [Git in a vault](/docs/app/git/), to commit and sync your notes
 - [Internal links](/docs/format/links/) — how a link decides which file it means.
 - [Settings](/docs/settings/) — where `newLinkFormat` and friends live.

@@ -13,14 +13,15 @@ moved, and you can go on using Obsidian on the same folder.
 New here? Read the four *Getting started* pages in order. If you use Obsidian, [Coming from
 Obsidian](/docs/from-obsidian/) says what carries over and what is missing.
 
-This manual covers the current release, 0.8.1. Where something is not implemented, the manual
+The current release is 0.9.0. Parts of this manual were written for 0.8.1, and the [release
+notes](/releases/) say what changed since. Where something is not implemented, the manual
 says so, and [what differs from Obsidian](/docs/reference/differences/) lists it all in one
 place.
 
 > **Note** Scoria is an independent implementation and is not affiliated with Obsidian.
 > Obsidian is a trademark of Dynalist Inc.
 
-> **Warning** Keep a backup of any vault you open in Scoria. Version 0.8.1 is a young
+> **Warning** Keep a backup of any vault you open in Scoria. Version 0.9.0 is a young
 > program. Its editing was tested in a week of use beside Obsidian that ended on
 > 9 November 2026, and nothing changed except what a person edited or a rewrite the test
 > accounted for. That was one vault and one week, so it does not prove yours is safe. See

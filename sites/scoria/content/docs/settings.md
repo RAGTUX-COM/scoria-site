@@ -141,12 +141,13 @@ The **Community plugins** tab lists your installed plugins, read from
 `community-plugins.json` and each plugin's manifest — name, version, author, description.
 
 > **Note** Community plugins are **listed, not run**. They are JavaScript written against an
-> Electron application; Scoria is a native binary and cannot execute them. A native plugin
-> interface of Scoria's own is the last planned phase. See [Obsidian
+> Electron application; Scoria is a native binary and cannot execute them. See [Obsidian
 > compatibility](/docs/reference/compatibility/).
 
 A plugin folder holding a `scoria.wasm` is one of [Scoria's own plugins](/docs/plugins/), an
-experiment in builds from source: its row has a working toggle and says what the plugin may do.
+experiment: its row has a working toggle and says what the plugin may do. These plugins stay off
+in each vault until you press **Exit Restricted mode** on this tab; see [Restricted
+mode](/docs/plugins/#restricted-mode).
 
 ## Not shown
 

@@ -51,7 +51,8 @@
         { "text": "Search", "url": "/docs/app/search/" },
         { "text": "Switcher and palette", "url": "/docs/app/switcher/" },
         { "text": "The graph view", "url": "/docs/app/graph/" },
-        { "text": "Managing notes", "url": "/docs/app/manage/" }
+        { "text": "Managing notes", "url": "/docs/app/manage/" },
+        { "text": "Git in a vault", "url": "/docs/app/git/" }
       ]
     },
     {
